@@ -78,8 +78,8 @@ RUN --mount=type=secret,id=api_keys \
     chmod 777 /var/crash && \
     echo '<!DOCTYPE html><html lang="en"><title>Jobe</title><h1>Jobe</h1></html>' > /var/www/html/index.html && \
     git clone --single-branch --branch ${JOBE_VERSION} https://github.com/trampgeek/jobe.git /var/www/html/jobe && \
-    sed -i 's/Listen 80/Listen 8080/g' /etc/apache2/ports.conf && \
-    sed -i 's/\*:80/*:8080/g' /etc/apache2/sites-enabled/000-jobe.conf && \
+    sed -i 's/Listen 80/Listen 9080/g' /etc/apache2/ports.conf && \
+    sed -i 's/\*:80/*:9080/g' /etc/apache2/sites-enabled/000-jobe.conf && \
     apache2ctl start && \
     cd /var/www/html/jobe && \
     if [ ! -z "${API_KEYS}" ]; then \
@@ -88,8 +88,8 @@ RUN --mount=type=secret,id=api_keys \
     ; fi && \
     /usr/bin/python3 /var/www/html/jobe/install --max_uid=500 && \
     apache2ctl stop && \
-    sed -i 's/Listen 8080/Listen 80/g' /etc/apache2/ports.conf && \
-    sed -i 's/\*:8080/*:80/g' /etc/apache2/sites-enabled/000-jobe.conf && \
+    sed -i 's/Listen 9080/Listen 80/g' /etc/apache2/ports.conf && \
+    sed -i 's/\*:9080/*:80/g' /etc/apache2/sites-enabled/000-jobe.conf && \
     # install(1) compiles runguard and rmjobedir as root, leaving them root:root
     # mode 700. www-data runs them as root via sudoers, so it must NOT be able to
     # overwrite them. Do NOT blanket-chown the tree here - that would regress
