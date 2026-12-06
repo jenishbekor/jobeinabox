@@ -77,7 +77,6 @@ RUN --mount=type=secret,id=api_keys \
     mkdir -p /var/crash && \
     chmod 777 /var/crash && \
     echo '<!DOCTYPE html><html lang="en"><title>Jobe</title><h1>Jobe</h1></html>' > /var/www/html/index.html && \
-    sed -i 's/Listen 80/Listen 9080/g' /etc/apache2/ports.conf && \
     git clone --single-branch --branch ${JOBE_VERSION} https://github.com/trampgeek/jobe.git /var/www/html/jobe && \
     apache2ctl start && \
     cd /var/www/html/jobe && \
@@ -97,7 +96,7 @@ RUN --mount=type=secret,id=api_keys \
     rm -rf /var/lib/apt/lists/*
 
 # Expose apache
-EXPOSE 9080
+EXPOSE 80
 
 # Healthcheck every minute, minimaltest.py should complete within 2 seconds
 # If you're running docker version 25.0 or later, you could consider
